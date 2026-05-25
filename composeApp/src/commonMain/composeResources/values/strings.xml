@@ -7,6 +7,12 @@
     <string name="favorites">Favorites</string>
     <string name="no_search_results">Sorry, no books found</string>
     <string name="no_favorite_books">No favorite books yet</string>
+    <string name="book_cover">Book cover</string>
+    <string name="rating">Rating</string>
+    <string name="pages">Pages</string>
+    <string name="languages">Languages</string>
+    <string name="synopsis">Synopsis</string>
+    <string name="description_not_available">Description not available</string>
     // Data error resources
     <string name="error_disk_full">Oops, your disk is full.</string>
     <string name="error_unknown">Oops, something went wrong.</string>
