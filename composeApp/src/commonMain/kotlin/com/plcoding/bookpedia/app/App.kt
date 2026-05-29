@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
@@ -20,6 +21,9 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.plcoding.bookpedia.book.presentation.SelectedBookViewModel
+import com.plcoding.bookpedia.book.presentation.book_details.BookDetailsAction
+import com.plcoding.bookpedia.book.presentation.book_details.BookDetailsScreenRoot
+import com.plcoding.bookpedia.book.presentation.book_details.BookDetailsViewModel
 import com.plcoding.bookpedia.book.presentation.book_list.BookListScreenRoot
 import com.plcoding.bookpedia.book.presentation.book_list.BookListViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -57,17 +61,23 @@ fun App() {
                     )
                 }
                 composable<Route.BookDetails> {
+                    val viewModel = koinViewModel<BookDetailsViewModel>()
                     val selectedBookViewModel =
                         it.sharedKoinViewModel<SelectedBookViewModel>(navController)
                     val selectedBook by selectedBookViewModel.selectedBook.collectAsStateWithLifecycle()
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "Book details screen with ${selectedBook}"
-                        )
+
+                    LaunchedEffect(selectedBook) {
+                        selectedBook?.let { book ->
+                            viewModel.onAction(BookDetailsAction.OnSelectedBookChange(book))
+                        }
                     }
+
+                    BookDetailsScreenRoot(
+                        viewModel = viewModel,
+                        onBackClick = {
+                            navController.navigateUp()
+                        }
+                    )
                 }
 
             }

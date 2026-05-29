@@ -13,6 +13,9 @@
     <string name="languages">Languages</string>
     <string name="synopsis">Synopsis</string>
     <string name="description_not_available">Description not available</string>
+    <string name="go_back">Go back</string>
+    <string name="mark_as_favorite">Mark as favorite</string>
+    <string name="remove_from_favorite">Remove from favorites</string>
     // Data error resources
     <string name="error_disk_full">Oops, your disk is full.</string>
     <string name="error_unknown">Oops, something went wrong.</string>
